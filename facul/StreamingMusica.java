@@ -80,6 +80,21 @@ class Playlist {
         return resultado;
     }
 
+    public void removerMusica(Musica musica) {
+    musicas.remove(musica);
+}
+
+    public boolean removerMusicaPorTitulo(String titulo) {
+    for (Musica m : musicas) {
+        if (m.getTitulo().equalsIgnoreCase(titulo)) {
+            musicas.remove(m);
+            return true; 
+        }
+    }
+    return false; 
+}
+
+
     public int calcularDuracaoTotal() {
         int total = 0;
         for (Musica m : musicas) {
@@ -121,11 +136,15 @@ class Usuario {
             System.out.println("- " + p.getNome());
         }
     }
+
+    ArrayList<Playlist> getPlaylists(){
+        return playlists;
+    }
 }
 
 public class StreamingMusica {
     static Scanner scanner = new Scanner(System.in);
-    static Usuario usuario = new Usuario("Isaac");
+    static Usuario usuario = new Usuario("");
 
     public static void main(String[] args) {
         usuario.criarPlaylist("Favoritas");
@@ -152,7 +171,7 @@ public class StreamingMusica {
         System.out.println("🎵 SISTEMA DE STREAMING DE MÚSICA 🎵");
         System.out.println("=".repeat(50));
         System.out.println("1. Cadastrar música");
-        System.out.println("2. Listar músicas da playlist");
+        System.out.println("2. Listar músicas");
         System.out.println("3. Buscar música por artista");
         System.out.println("4. Buscar música por gênero");
         System.out.println("5. Criar playlist");
@@ -176,7 +195,14 @@ public class StreamingMusica {
             case 2: playlist.listarMusicas(); break;
             case 3: buscarPorArtista(playlist); break;
             case 4: buscarPorGenero(playlist); break;
-            case 5: exibirEstatisticas(playlist); break;
+            case 5: 
+                System.out.println("Digite o nome da playlist!");
+                String nomePlaylist = scanner.nextLine();
+                usuario.criarPlaylist(nomePlaylist);
+                System.out.println("Playlist '" + nomePlaylist + "' criada com sucesso!!");
+            break;
+            case 6: gerenciamentoPlaylist(scanner); break;
+            case 7: exibirEstatisticas(playlist); break;
             case 0: break;
             default: System.out.println("❌ Opção inválida!");
         }
@@ -224,6 +250,79 @@ public class StreamingMusica {
             }
         }
     }
+
+     public static void gerenciamentoPlaylist(Scanner scanner){
+        
+        System.out.println("=== GERENCIAR PLAYLISTS ===\r\n" + //
+                        "1. Listar minhas playlists\r\n" + //
+                        "2. Adicionar música a uma playlist\r\n" + //
+                        "3. Remover música de uma playlist\r\n" + //
+                        "4. Exibir detalhes de uma playlist\r\n" + //
+                        "0. Voltar");
+
+        int opGerenciador = Integer.parseInt(scanner.nextLine());
+
+        switch (opGerenciador) {
+            case 1:
+                for (Playlist p : usuario.getPlaylists()) {
+                    System.out.println("- " + p.getNome());
+                }
+                
+            break;
+            case 2:
+            usuario.listarPlaylists();
+
+            System.out.print("Digite o nome da playlist: ");
+            String nomeEscolhido = scanner.nextLine();
+            Playlist escolhida = usuario.getPlaylist(nomeEscolhido);
+
+            if (escolhida != null) {
+                cadastrarMusica(escolhida);
+            } else {
+              System.out.println("❌ Playlist não encontrada!");
+            }
+            break;
+            case 3:
+            usuario.listarPlaylists();
+
+            System.out.print("Digite o nome da playlist que deseja remover a musica: ");
+            nomeEscolhido = scanner.nextLine();
+            escolhida = usuario.getPlaylist(nomeEscolhido);
+
+        if (escolhida != null){
+                escolhida.listarMusicas();
+                System.out.println("digite o nome da musica: ");
+                String musApagada = scanner.nextLine();
+
+                if (escolhida.removerMusicaPorTitulo(musApagada)) {
+            System.out.println("✅ Música removida com sucesso!");
+            } else {
+                System.out.println("❌ Música não encontrada na playlist."); 
+            }
+        }    
+        else {
+                System.out.println("❌ Playlist não encontrada!");
+            }
+            break;
+            case 4:
+             usuario.getPlaylists();
+                System.out.println("qual playlist deseja saber informação: ");
+                nomeEscolhido = scanner.nextLine();
+                escolhida = usuario.getPlaylist(nomeEscolhido);    
+              
+            if (escolhida != null){
+                exibirEstatisticas(escolhida);
+            }
+            else{
+                System.out.println("❌ Playlist não encontrada!");
+            }
+            break;
+            default:
+                exibirMenu();
+            break;
+            }
+        }
+   
 
     public static void exibirEstatisticas(Playlist playlist) {
         int total = playlist.calcularDuracaoTotal();
