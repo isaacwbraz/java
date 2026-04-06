@@ -7,15 +7,33 @@ class Usuario {
     private ArrayList<Playlist> playlists;
 
     public Usuario(String nome) {
-        this.nome = nome;
+        setNome(nome);
         this.playlists = new ArrayList<>();
     }
 
+    // Getters
+    public String getNome() { return nome; }
+    public ArrayList<Playlist> getPlaylists() { return playlists; }
+
+    // Setter com validação
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome do usuário não pode ser nulo ou vazio");
+        }
+        this.nome = nome.trim();
+    }
+
     public void criarPlaylist(String nomePlaylist) {
+        if (nomePlaylist == null || nomePlaylist.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome da playlist não pode ser nulo ou vazio");
+        }
         playlists.add(new Playlist(nomePlaylist));
     }
 
     public Playlist getPlaylist(String nomePlaylist) {
+        if (nomePlaylist == null || nomePlaylist.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome da playlist não pode ser nulo ou vazio");
+        }
         for (Playlist p : playlists) {
             if (p.getNome().equalsIgnoreCase(nomePlaylist)) {
                 return p;
@@ -33,9 +51,5 @@ class Usuario {
         for (Playlist p : playlists) {
             System.out.println("- " + p.getNome());
         }
-    }
-
-    ArrayList<Playlist> getPlaylists(){
-        return playlists;
     }
 }
