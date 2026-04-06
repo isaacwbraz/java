@@ -7,13 +7,26 @@ class Playlist {
     private ArrayList<Musica> musicas;
 
     public Playlist(String nome) {
-        this.nome = nome;
+        setNome(nome);
         this.musicas = new ArrayList<>();
     }
 
+    // Getters
     public String getNome() { return nome; }
+    public ArrayList<Musica> getMusicas() { return musicas; }
+
+    // Setter com validação
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome da playlist não pode ser nulo ou vazio");
+        }
+        this.nome = nome.trim();
+    }
 
     public void adicionarMusica(Musica musica) {
+        if (musica == null) {
+            throw new IllegalArgumentException("Não é possível adicionar música nula");
+        }
         musicas.add(musica);
     }
 
@@ -49,19 +62,24 @@ class Playlist {
     }
 
     public void removerMusica(Musica musica) {
-    musicas.remove(musica);
-}
+        if (musica == null) {
+            throw new IllegalArgumentException("Não é possível remover música nula");
+        }
+        musicas.remove(musica);
+    }
 
     public boolean removerMusicaPorTitulo(String titulo) {
-    for (Musica m : musicas) {
-        if (m.getTitulo().equalsIgnoreCase(titulo)) {
-            musicas.remove(m);
-            return true; 
+        if (titulo == null || titulo.trim().isEmpty()) {
+            throw new IllegalArgumentException("Título não pode ser nulo ou vazio");
         }
+        for (Musica m : musicas) {
+            if (m.getTitulo().equalsIgnoreCase(titulo)) {
+                musicas.remove(m);
+                return true;
+            }
+        }
+        return false;
     }
-    return false; 
-}
-
 
     public int calcularDuracaoTotal() {
         int total = 0;
@@ -71,5 +89,3 @@ class Playlist {
         return total;
     }
 }
-
-
