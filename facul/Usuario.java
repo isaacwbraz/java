@@ -8,9 +8,11 @@ class Usuario {
     protected ArrayList<Playlist> playlists;
     protected ArrayList<Musica> historico;
 
-    public Usuario(String nome) {
-        this.nome = nome;
-        this.playlists = new ArrayList<>();
+    public Usuario(String nome, String email) {
+    this.nome = nome;
+    this.email = email;
+    this.playlists = new ArrayList<>();
+    this.historico = new ArrayList<>();
     }
 
     public void criarPlaylist(String nomePlaylist) {
@@ -49,4 +51,20 @@ class Usuario {
     public String getNome(){
         return nome;
     }
+
+    public String getEmail(){
+        return email;
+    }
+
+    public void setNome(String nome) {
+    this.nome = nome;
+    }
+
+    public void setEmail(String email) {
+    if (email.contains("@")) {
+        this.email = email;
+    } else {
+        System.out.println("E-mail inválido!");
+    }
+}
 }
