@@ -3,8 +3,10 @@ package facul;
 import java.util.ArrayList;
 
 class Usuario {
-    private String nome;
-    private ArrayList<Playlist> playlists;
+    protected String nome;
+    protected String email;
+    protected ArrayList<Playlist> playlists;
+    protected ArrayList<Musica> historico;
 
     public Usuario(String nome) {
         this.nome = nome;
@@ -13,6 +15,11 @@ class Usuario {
 
     public void criarPlaylist(String nomePlaylist) {
         playlists.add(new Playlist(nomePlaylist));
+    }
+
+    public void reproduzirMusica(Musica musica) {
+        System.out.println("Reproduzindo: " + musica.getTitulo());
+        historico.add(musica);
     }
 
     public Playlist getPlaylist(String nomePlaylist) {
@@ -37,5 +44,9 @@ class Usuario {
 
     ArrayList<Playlist> getPlaylists(){
         return playlists;
+    }
+
+    public String getNome(){
+        return nome;
     }
 }
