@@ -16,4 +16,20 @@ public class UsuarioFree extends Usuario{
             System.out.println("💎 Faça upgrade para Premium para playlists ilimitadas.");
         }
     }
+
+    @Override
+    public void exibirMenu() {
+    System.out.println("\n--- Menu Free ---");
+    System.out.println("1. Reproduzir música");
+    System.out.println("2. Ver histórico");
+    System.out.println("3. Criar playlist (máx. 3)");
+    System.out.println("4. 💎 Fazer upgrade para Premium");
+    System.out.println("5. ver musicas baixadas (indisponível)");
+    System.out.println("6. buscar musicas por artista");
+    System.out.println("7. buscar musicas por gênero");
+    System.out.println("0. Sair");
+    System.out.print("Escolha: ");
+    }
+
+    
 }

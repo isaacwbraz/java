@@ -15,6 +15,22 @@ class Usuario {
     this.historico = new ArrayList<>();
     }
 
+    public void exibirMenu() {
+        System.out.println("\n--- Menu Principal ---");
+    }
+
+    public void exibirHistorico() {
+        System.out.println("\n--- 📜 SEU HISTÓRICO DE REPRODUÇÃO ---");
+        if (historico.isEmpty()) {
+            System.out.println("Você ainda não ouviu nenhuma música.");
+        } else {
+            for (int i = 0; i < historico.size(); i++) {
+                // Aqui ele usa o toString() da classe Musica que você já fez
+                System.out.println((i + 1) + ". " + historico.get(i));
+            }
+        }
+    }
+
     public void criarPlaylist(String nomePlaylist) {
         playlists.add(new Playlist(nomePlaylist));
     }

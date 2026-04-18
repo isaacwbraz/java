@@ -13,6 +13,8 @@ class Playlist {
 
     public String getNome() { return nome; }
 
+    public ArrayList<Musica> getMusicas() { return musicas; }
+
     public void adicionarMusica(Musica musica) {
         musicas.add(musica);
     }
