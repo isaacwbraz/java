@@ -127,7 +127,8 @@ public static void fazerLogin() {
         case 3: 
             System.out.print("Nome da playlist: ");
             String nomeP = scanner.nextLine();
-            usuarioLogado.criarPlaylist(nomeP); 
+            Playlist personalizada = new PlaylistPersonalizada(nomeP);
+            usuarioLogado.getPlaylists().add(personalizada); 
             break;
         case 4:
             if (usuarioLogado instanceof UsuarioFree) {
@@ -154,6 +155,14 @@ public static void fazerLogin() {
         case 7: 
             buscarPorGenero(playlist); 
         break;
+        case 8: 
+            System.out.print("Deseja um Mix de qual gênero? ");
+            String gen = scanner.nextLine();
+            PlaylistAutomatica automatica = new PlaylistAutomatica("Mix de " + gen, gen);
+            automatica.atualizar(usuarioLogado.getHistorico());
+            usuarioLogado.getPlaylists().add(automatica);
+            System.out.println("🤖 Sistema: Sua playlist automática está pronta!");
+            break;
         case 0: break;
         default: System.out.println("❌ Opção inválida!");
     }

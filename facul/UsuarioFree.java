@@ -27,6 +27,7 @@ public class UsuarioFree extends Usuario{
     System.out.println("5. ver musicas baixadas (indisponível)");
     System.out.println("6. buscar musicas por artista");
     System.out.println("7. buscar musicas por gênero");
+    System.out.println("8. Criar playlist automática (Novo!)");
     System.out.println("0. Sair");
     System.out.print("Escolha: ");
     }

@@ -32,7 +32,7 @@ class Usuario {
     }
 
     public void criarPlaylist(String nomePlaylist) {
-        playlists.add(new Playlist(nomePlaylist));
+        playlists.add(new PlaylistPersonalizada(nomePlaylist));
     }
 
     public void reproduzirMusica(Musica musica) {
@@ -82,5 +82,9 @@ class Usuario {
     } else {
         System.out.println("E-mail inválido!");
     }
+}
+
+    public ArrayList<Musica> getHistorico() {
+    return historico;
 }
 }

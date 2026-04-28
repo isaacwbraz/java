@@ -34,6 +34,7 @@ public class UsuarioPremium extends Usuario{
     System.out.println("5. Ver músicas baixadas");
     System.out.println("6. buscar musicas por artista");
     System.out.println("7. buscar musicas por gênero");
+    System.out.println("8. 🤖 Criar playlist automática (Mix)");
     System.out.println("0. Sair");
     System.out.print("Escolha: ");
     }
