@@ -18,6 +18,7 @@ public static void main(String[] args) {
             System.out.println("1. Criar novo usuário");
             System.out.println("2. Login");
             System.out.println("3. Listar usuários");
+            System.out.println("4. Exibir estatísticas do sistema (ADM)");
             System.out.println("0. Sair do Programa");
             System.out.print("Escolha: ");
             opcao = lerOpcao();
@@ -26,6 +27,7 @@ public static void main(String[] args) {
                 case 1 -> cadastrarNovoUsuario();
                 case 2 -> fazerLogin();
                 case 3 -> listarUsuarios();
+                case 4 -> exibirEstatisticasSistema();
                 case 0 -> System.out.println("Encerrando...");
                 default -> System.out.println("❌ Opção inválida!");
             }
@@ -262,4 +264,41 @@ public static void fazerLogin() {
     
     System.out.println("=".repeat(30));
     }
+
+    public static void exibirEstatisticasSistema() {
+    int totalFree = 0;
+    int totalPremium = 0;
+    int reproFree = 0;
+    int reproPremium = 0;
+
+    for (Usuario u : listaUsuarios) {
+        if (u instanceof UsuarioFree) {
+            totalFree++;
+            reproFree += u.getHistorico().size();
+        } else if (u instanceof UsuarioPremium) {
+            totalPremium++;
+            reproPremium += u.getHistorico().size();
+        }
+    }
+
+    int totalUsuarios = totalFree + totalPremium;
+    int totalReproducoes = reproFree + reproPremium;
+
+    double percFree = totalReproducoes > 0 ? (reproFree * 100.0) / totalReproducoes : 0;
+    double percPremium = totalReproducoes > 0 ? (reproPremium * 100.0) / totalReproducoes : 0;
+
+    int anunciosExibidos = reproFree; 
+
+    System.out.println("\n=== ESTATÍSTICAS DO SISTEMA ===");
+    System.out.println("Total de usuários: " + totalUsuarios);
+    System.out.println("- Free: " + totalFree + " usuários");
+    System.out.println("- Premium: " + totalPremium + " usuários");
+
+    System.out.println("\nReproduções totais: " + totalReproducoes);
+    System.out.printf("- Free: %d reproduções (%.0f%%)\n", reproFree, percFree);
+    System.out.printf("- Premium: %d reproduções (%.0f%%)\n", reproPremium, percPremium);
+
+    System.out.println("\nAnúncios exibidos: " + anunciosExibidos);
+    System.out.println("===============================");
+}
 }
