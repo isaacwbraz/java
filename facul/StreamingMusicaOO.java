@@ -6,49 +6,107 @@ import java.util.Scanner;
 
 public class StreamingMusicaOO {
     static Scanner scanner = new Scanner(System.in);
+    static ArrayList<Usuario> listaUsuarios = new ArrayList<>(); 
+    static Usuario usuarioLogado = null;
     static Usuario usuario;
 
- public static void main(String[] args) {
-        System.out.println("🎵 BEM-VINDO AO SISTEMA DE STREAMING 🎵");
-        System.out.print("Nome: ");
-        String nome = scanner.nextLine();
-        System.out.print("E-mail: ");
-        String email = scanner.nextLine();
-        
-        System.out.println("Escolha seu plano: 1. Free | 2. Premium");
-        int tipo = lerOpcao();
-
-        if (tipo == 2) {
-            System.out.println("\nEscolha o plano Premium:");
-            System.out.println("1. Mensal (R$ 19,90)");
-            System.out.println("2. Anual (R$ 199,00)");
-            System.out.println("3. Familiar (R$ 29,90)");
+public static void main(String[] args) {
+    int opcao;
+    do {
+        if (usuarioLogado == null) {
+            System.out.println("\n=== 🎵 SISTEMA DE STREAMING ===");
+            System.out.println("1. Criar novo usuário");
+            System.out.println("2. Login");
+            System.out.println("3. Listar usuários");
+            System.out.println("0. Sair do Programa");
             System.out.print("Escolha: ");
-            int opcaoPlano = lerOpcao();
-            
-            String planoEscolhido = (opcaoPlano == 2) ? "Anual" : (opcaoPlano == 3) ? "Familiar" : "Mensal";
-            usuario = new UsuarioPremium(nome, email, planoEscolhido);
-        }else {
-            usuario = new UsuarioFree(nome, email);
-        }
-
-        usuario.criarPlaylist("Favoritas");
-        Playlist favoritas = usuario.getPlaylist("Favoritas");
-
-        favoritas.adicionarMusica(new Musica("Bohemian Rhapsody", "Queen", 354, "Rock"));
-        favoritas.adicionarMusica(new Musica("Billie Jean", "Michael Jackson", 293, "Pop"));
-        favoritas.adicionarMusica(new Musica("Smells Like Teen Spirit", "Nirvana", 301, "Rock"));
-
-        int opcao;
-        do {
-            usuario.exibirMenu(); // Agora o menu só mostra as opções!
             opcao = lerOpcao();
-            processarOpcao(opcao, favoritas);
-        } while (opcao != 0);
 
-        System.out.println("\n🎵 Obrigado por usar o Sistema! Até logo! 🎵");
-        scanner.close();
+            switch (opcao) {
+                case 1 -> cadastrarNovoUsuario();
+                case 2 -> fazerLogin();
+                case 3 -> listarUsuarios();
+                case 0 -> System.out.println("Encerrando...");
+                default -> System.out.println("❌ Opção inválida!");
+            }
+        } else {
+            usuarioLogado.exibirMenu();
+            opcao = lerOpcao();
+            
+            if (opcao == 0) {
+                usuarioLogado = null;
+                System.out.println("Saindo da conta...");
+            } else {
+                processarOpcao(opcao, usuarioLogado.getPlaylist("Favoritas"));
+            }
+        }
+    } while (opcao != 0 || usuarioLogado != null);
+    
+    scanner.close();
     }
+
+    public static void listarUsuarios() {
+    if (listaUsuarios.isEmpty()) {
+        System.out.println("\n❌ Nenhum usuário cadastrado.");
+        return;
+    }
+    System.out.println("\n--- 👥 USUÁRIOS NO SISTEMA ---");
+    for (int i = 0; i < listaUsuarios.size(); i++) {
+        Usuario u = listaUsuarios.get(i);
+        String tipo = (u instanceof UsuarioPremium) ? "Premium" : "Free";
+        System.out.println((i + 1) + ". " + u.getNome() + " [" + tipo + "]");
+    }
+}
+
+    public static void cadastrarNovoUsuario() {
+    System.out.println("\n--- 📝 CADASTRO DE NOVO USUÁRIO ---");
+    System.out.print("Nome: ");
+    String nome = scanner.nextLine();
+    System.out.print("E-mail: ");
+    String email = scanner.nextLine();
+    
+    System.out.println("Escolha seu plano: 1. Free | 2. Premium");
+    int tipo = lerOpcao();
+
+    Usuario novoUsuario;
+
+    if (tipo == 2) {
+        System.out.println("\nEscolha o plano Premium:");
+        System.out.println("1. Mensal (R$ 19,90) | 2. Anual (R$ 199,00) | 3. Familiar (R$ 29,90)");
+        int opcaoPlano = lerOpcao();
+        String planoEscolhido = (opcaoPlano == 2) ? "Anual" : (opcaoPlano == 3) ? "Familiar" : "Mensal";
+        
+        novoUsuario = new UsuarioPremium(nome, email, planoEscolhido);
+    } else {
+        novoUsuario = new UsuarioFree(nome, email);
+    }
+
+    listaUsuarios.add(novoUsuario);
+    novoUsuario.criarPlaylist("Favoritas"); 
+    
+    System.out.println("✅ " + nome + " cadastrado com sucesso!");
+}
+
+public static void fazerLogin() {
+    if (listaUsuarios.isEmpty()) {
+        System.out.println("❌ Nenhum usuário cadastrado.");
+        return;
+    }
+
+    System.out.println("\n--- 🔑 LOGIN ---");
+    for (int i = 0; i < listaUsuarios.size(); i++) {
+        System.out.println((i + 1) + ". " + listaUsuarios.get(i).getNome());
+    }
+    System.out.print("Escolha o usuário: ");
+    int escolha = lerOpcao() - 1;
+
+    if (escolha >= 0 && escolha < listaUsuarios.size()) {
+        usuarioLogado = listaUsuarios.get(escolha);
+        System.out.println("✅ Bem-vindo, " + usuarioLogado.getNome() + "!");
+    } else {
+        System.out.println("❌ Usuário inválido.");
+    }
+}
 
     public static int lerOpcao() {
         try {
@@ -61,32 +119,31 @@ public class StreamingMusicaOO {
     public static void processarOpcao(int opcao, Playlist playlist) {
     switch (opcao) {
         case 1: 
-            usuario.reproduzirMusica(new Musica("Musica Top", "Artista X", 200, "Pop")); 
+            usuarioLogado.reproduzirMusica(new Musica("Musica Top", "Artista X", 200, "Pop")); 
             break;
         case 2: 
-            usuario.exibirHistorico(); 
+            usuarioLogado.exibirHistorico(); 
             break;
         case 3: 
             System.out.print("Nome da playlist: ");
             String nomeP = scanner.nextLine();
-            // AQUI: Se for Free, ele barra se já tiver 3. Se for Premium, passa direto!
-            usuario.criarPlaylist(nomeP); 
+            usuarioLogado.criarPlaylist(nomeP); 
             break;
         case 4:
-            if (usuario instanceof UsuarioFree) {
+            if (usuarioLogado instanceof UsuarioFree) {
                 fazerUpgrade();
-            } else if (usuario instanceof UsuarioPremium) {
+            } else if (usuarioLogado instanceof UsuarioPremium) {
                 if (!playlist.getMusicas().isEmpty()) {
             Musica m = playlist.getMusicas().get(0); 
-            ((UsuarioPremium) usuario).baixarMusica(m);
+            ((UsuarioPremium) usuarioLogado).baixarMusica(m);
         } else {
             System.out.println("Playlist vazia, não há o que baixar.");
         }
             }
             break;
         case 5:
-            if (usuario instanceof UsuarioPremium) {
-                ((UsuarioPremium) usuario).verMusicasBaixadas();
+            if (usuarioLogado instanceof UsuarioPremium) {
+                ((UsuarioPremium) usuarioLogado).verMusicasBaixadas();
             } else {
                 System.out.println("❌ Opção inválida para seu plano.");
             }
@@ -103,9 +160,9 @@ public class StreamingMusicaOO {
 }
 
     public static void fazerUpgrade() {
-    System.out.println("\n" + "=".repeat(30));
+    System.out.println("\n" + "================================");
     System.out.println("💎 UPGRADE PARA PREMIUM 💎");
-    System.out.println("=".repeat(30));
+    System.out.println("===============================");
     System.out.println("Escolha seu novo plano:");
     System.out.println("1. Mensal (R$ 19,90)");
     System.out.println("2. Anual (R$ 199,00)");
@@ -121,10 +178,10 @@ public class StreamingMusicaOO {
         default: planoEscolhido = "Mensal"; break;
     }
 
-    usuario = new UsuarioPremium(usuario.getNome(), usuario.getEmail(), planoEscolhido);
+    usuarioLogado = new UsuarioPremium(usuarioLogado.getNome(), usuarioLogado.getEmail(), planoEscolhido);
 
     System.out.println("\n✅ Upgrade concluído com sucesso!");
-    System.out.println("🚀 Bem-vindo ao plano " + planoEscolhido + ", " + usuario.getNome() + "!");
+    System.out.println("🚀 Bem-vindo ao plano " + planoEscolhido + ", " + usuarioLogado.getNome() + "!");
 }
 
     public static void cadastrarMusica(Playlist playlist) {
@@ -175,5 +232,25 @@ public class StreamingMusicaOO {
         System.out.println("\n--- ESTATÍSTICAS ---");
         System.out.println("Total de músicas: " + playlist.buscarPorArtista("").size());
         System.out.println("Duração total: " + (total / 60) + " min " + (total % 60) + " seg");
+    }
+
+    public static void exibirEstatisticasGerais() {
+    System.out.println("\n" + "=".repeat(30));
+    System.out.println("📊 ESTATÍSTICAS DO SISTEMA 📊");
+    System.out.println("=".repeat(30));
+
+    int totalFree = 0;
+    int totalPremium = 0;
+
+    for (Usuario u : listaUsuarios) {
+        if (u instanceof UsuarioPremium) totalPremium++;
+        else totalFree++;
+    }
+
+    System.out.println("Total de Usuários: " + listaUsuarios.size());
+    System.out.println("• Clientes Free: " + totalFree);
+    System.out.println("• Clientes Premium: " + totalPremium);
+    
+    System.out.println("=".repeat(30));
     }
 }
