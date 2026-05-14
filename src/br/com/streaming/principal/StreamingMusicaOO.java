@@ -141,7 +141,7 @@ public static void fazerLogin() {
             } else if (usuarioLogado instanceof UsuarioPremium) {
                 if (!playlist.getMusicas().isEmpty()) {
             Musica m = playlist.getMusicas().get(0); 
-            ((UsuarioPremium) usuarioLogado).baixarMusica(m);
+            ((UsuarioPremium) usuarioLogado).baixar(m);
         } else {
             System.out.println("Playlist vazia, não há o que baixar.");
         }

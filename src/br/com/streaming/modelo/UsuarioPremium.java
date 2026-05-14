@@ -1,8 +1,9 @@
 package src.br.com.streaming.modelo;
 
 import java.util.ArrayList;
+import src.br.com.streaming.servico.Baixavel;
 
-public class UsuarioPremium extends Usuario{
+public class UsuarioPremium extends Usuario implements Baixavel {
 
     private String plano;
     private ArrayList<Musica> musicasBaixadas;
@@ -19,9 +20,30 @@ public class UsuarioPremium extends Usuario{
         super.reproduzirMusica(musica);
     }
 
-    public void baixarMusica(Musica musica){
-        musicasBaixadas.add(musica);
-        System.out.println("📥 '" + musica.getTitulo() + "' baixada para ouvir offline!");
+    @Override
+    public void baixar(Musica musica){
+       if (!estaBaixada(musica)) {
+            musicasBaixadas.add(musica);
+            System.out.println("📥 '" + musica.getTitulo() + "' baixada com sucesso!");
+        } else {
+            System.out.println("💡 Esta música já está nos seus downloads.");
+        }
+    }
+
+    public void removerDownload(Musica musica) {
+        if (musicasBaixadas.remove(musica)) {
+            System.out.println("🗑️ '" + musica.getTitulo() + "' removida dos downloads.");
+        } else {
+            System.out.println("⚠️ Esta música não está nos seus downloads.");
+        }
+    }
+
+    public boolean estaBaixada(Musica musica) {
+        return musicasBaixadas.contains(musica);
+    }
+
+    public int getTamanhoBaixados() {
+        return musicasBaixadas.size();
     }
 
     @Override
