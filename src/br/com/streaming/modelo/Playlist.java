@@ -2,7 +2,9 @@ package src.br.com.streaming.modelo;
 
 import java.util.ArrayList;
 
-public class Playlist {
+import src.br.com.streaming.servico.Reproduzivel;
+
+public class Playlist implements Reproduzivel {
     protected String nome;
     protected ArrayList<Musica> musicas;
 
@@ -11,15 +13,35 @@ public class Playlist {
         this.musicas = new ArrayList<>();
     }
 
+    @Override
     public void reproduzir() {
         System.out.println("🎵 Reproduzindo playlist: " + nome);
         if (musicas.isEmpty()) {
             System.out.println("   [A playlist está vazia]");
         } else {
             for (Musica m : musicas) {
-                System.out.println("  ▶ " + m.getTitulo() + " - " + m.getArtista());
+                m.reproduzir();
             }
         }
+    }
+
+    @Override
+    public void pausar() {
+        System.out.println("⏸️ Pausando playlist: " + nome);
+    }
+
+    @Override
+    public void parar() {
+        System.out.println("⏹️ Parando playlist: " + nome);
+    }
+
+    @Override
+    public int getDuracaoTotal() {
+        int total = 0;
+        for (Musica m : musicas) {
+            total += m.getDuracaoTotal();
+        }
+        return total;
     }
 
     public String getNome() { return nome; }
