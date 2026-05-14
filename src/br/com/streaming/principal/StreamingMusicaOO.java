@@ -168,6 +168,22 @@ public static void fazerLogin() {
             usuarioLogado.getPlaylists().add(automatica);
             System.out.println("🤖 Sistema: Sua playlist automática está pronta!");
             break;
+        case 9: 
+            System.out.println("\n--- ADICIONAR MÚSICA À PLAYLIST ---");
+            for (int i = 0; i < usuarioLogado.getPlaylists().size(); i++) {
+                System.out.println(i + ". " + usuarioLogado.getPlaylists().get(i).getNome());
+            }
+            System.out.print("Escolha a playlist (índice): ");
+            int indiceP = Integer.parseInt(scanner.nextLine());
+
+            if (indiceP >= 0 && indiceP < usuarioLogado.getPlaylists().size()) {
+                Playlist selecionada = usuarioLogado.getPlaylists().get(indiceP);
+    
+                cadastrarMusica(selecionada); 
+            } else {
+                System.out.println("❌ Playlist inválida.");
+            }
+            break;
         case 0: break;
         default: System.out.println("❌ Opção inválida!");
     }
@@ -195,7 +211,7 @@ public static void fazerLogin() {
     usuarioLogado = new UsuarioPremium(usuarioLogado.getNome(), usuarioLogado.getEmail(), planoEscolhido);
 
     System.out.println("\n✅ Upgrade concluído com sucesso!");
-    System.out.println("🚀 Bem-vindo ao plano " + planoEscolhido + ", " + usuarioLogado.getNome() + "!");
+    System.out.println("🚀 Bem1-vindo ao plano " + planoEscolhido + ", " + usuarioLogado.getNome() + "!");
 }
 
     public static void cadastrarMusica(Playlist playlist) {
@@ -242,7 +258,7 @@ public static void fazerLogin() {
     }
 
     public static void exibirEstatisticas(Playlist playlist) {
-        int total = playlist.calcularDuracaoTotal();
+        int total = playlist.getDuracaoTotal();
         System.out.println("\n--- ESTATÍSTICAS ---");
         System.out.println("Total de músicas: " + playlist.buscarPorArtista("").size());
         System.out.println("Duração total: " + (total / 60) + " min " + (total % 60) + " seg");
