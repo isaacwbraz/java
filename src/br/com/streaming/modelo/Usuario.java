@@ -1,8 +1,8 @@
-package facul;
+package src.br.com.streaming.modelo;
 
 import java.util.ArrayList;
 
-class Usuario {
+public class Usuario {
     protected String nome;
     protected String email;
     protected ArrayList<Playlist> playlists;
@@ -60,7 +60,7 @@ class Usuario {
         }
     }
 
-    ArrayList<Playlist> getPlaylists(){
+    public ArrayList<Playlist> getPlaylists(){
         return playlists;
     }
 

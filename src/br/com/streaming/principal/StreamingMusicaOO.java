@@ -1,7 +1,10 @@
-package facul;
+package src.br.com.streaming.principal;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import src.br.com.streaming.modelo.*;
+
 
 
 public class StreamingMusicaOO {

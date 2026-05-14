@@ -1,4 +1,4 @@
-package facul;
+package src.br.com.streaming.modelo;
 
 public class UsuarioFree extends Usuario{
     

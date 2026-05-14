@@ -1,6 +1,8 @@
-package facul;
+package src.br.com.streaming.modelo;
 
-class Musica {
+import src.br.com.streaming.servico.Reproduzivel;
+
+public class Musica implements Reproduzivel{
     private String titulo;
     private String artista;
     private int duracao;
@@ -11,6 +13,26 @@ class Musica {
         this.artista = artista;
         this.duracao = duracao;
         this.genero = genero;
+    }
+
+    @Override
+    public void reproduzir() {
+        System.out.println("Reproduzindo: " + titulo + " - " + artista);
+    }
+
+    @Override
+    public void pausar() {
+        System.out.println("Pausando: " + titulo);
+    }
+
+    @Override
+    public void parar() {
+        System.out.println("Parando: " + titulo);
+    }
+
+    @Override
+    public int getDuracaoTotal() {
+        return this.duracao;
     }
 
     public String getTitulo() { return titulo; }
